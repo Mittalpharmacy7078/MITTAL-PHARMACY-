@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mittal Pharmacy</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    background: #16a34a;
+    padding: 15px;
+    text-align: center;
+}
+
+nav {
+    background: #020617;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: #4ade80;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+section {
+    padding: 30px;
+    text-align: center;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin: 15px auto;
+    width: 85%;
+    border-radius: 10px;
+}
+
+input, textarea {
+    width: 80%;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background: #16a34a;
+    padding: 12px 25px;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    background: #020617;
+    padding: 10px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mittal Pharmacy</h1>
+    <p>🚚 Free Home Delivery | 💊 All Medicines Available</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+    <div class="card">
+        <h2>Welcome</h2>
+        <p>✔ All types of medicines available</p>
+        <p>✔ Free home delivery</p>
+        <p>✔ Send prescription or medicine photo on WhatsApp</p>
+    </div>
+</section>
+
+<section id="order">
+    <div class="card">
+        <h2>Order Medicine</h2>
+
+        <input type="text" id="name" placeholder="Your Name"><br>
+        <input type="text" id="phone" placeholder="Your Phone"><br>
+        <textarea id="medicine" placeholder="Medicine Name / Details"></textarea><br>
+        <textarea id="address" placeholder="Delivery Address"></textarea><br>
+
+        <button onclick="sendWhatsApp()">Order on WhatsApp</button>
+
+        <p id="msg"></p>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="card">
+        <h2>Contact</h2>
+        <p>📞 7078020831</p>
+        <p>📍 Govind Dham Colony</p>
+        <p>⏰ 10 AM – 8 PM</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Mittal Pharmacy</p>
+</footer>
+
+<script>
+function sendWhatsApp() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let med = document.getElementById("medicine").value;
+    let address = document.getElementById("address").value;
+
+    let message = `New Order:%0A
+Name: ${name}%0A
+Phone: ${phone}%0A
+Medicine: ${med}%0A
+Address: ${address}`;
+
+    let url = "https://wa.me/917078020831?text=" + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+
+</html>
